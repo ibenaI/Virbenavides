@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Tokens de diseño — Vir Benavides
+   Fuente de verdad: landing-ai-system/docs/DESIGN_SYSTEM.md.
+   Ningún componente usa valores sueltos: todo sale de acá.
+   ========================================================================== */
+
+/* --- Fuentes (alojadas en el sitio, solo latin) ---------------------------
+   Quicksand es variable: un único archivo cubre los pesos 500 y 600. */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/playfair-display-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("../assets/fonts/quicksand-latin.woff2") format("woff2");
+}
+
+:root {
+  /* --- Paleta de marca (Visual Brain) ----------------------------------- */
+  --color-crema: #f7f1ec;
+  --color-rosa: #e4d3d3;
+  --color-cacao: #3b2a26;
+  --color-malva: #6f5650;
+  --color-malva-logo: #876861; /* solo logo, nunca texto */
+  --color-oro: #c9a77c;        /* líneas y titulares sobre cacao, nunca texto sobre claro */
+
+  /* --- Roles semánticos --------------------------------------------------
+     Solo combinaciones aprobadas en DESIGN_REFERENCE.md. */
+  --color-bg: var(--color-crema);
+  --color-text: var(--color-cacao);           /* 12.1:1 sobre crema, 9.4:1 sobre rosa */
+  --color-heading: var(--color-malva);        /* 6:1 sobre crema, 4.7:1 sobre rosa */
+  --color-label: var(--color-malva);
+  --color-border: var(--color-malva);         /* bordes de campos: 6:1, cumple 1.4.11 */
+  --color-divider: rgb(111 86 80 / 0.2);      /* decorativo, no transmite información */
+  --color-focus: var(--color-cacao);
+
+  /* Superficie oscura (pico de la ola y pie) */
+  --color-dark-bg: var(--color-cacao);
+  --color-dark-text: var(--color-crema);      /* 12.1:1 */
+  --color-dark-text-muted: var(--color-rosa); /* 9.4:1 */
+  --color-dark-heading: var(--color-oro);     /* 6:1, solo titulares y etiquetas */
+  --color-dark-focus: var(--color-crema);
+
+  /* Botones */
+  --color-btn-bg: var(--color-cacao);
+  --color-btn-text: var(--color-crema);
+  --color-btn-inverse-bg: var(--color-crema);
+  --color-btn-inverse-text: var(--color-cacao);
+
+  /* Degradado de la foto del inicio: cacao 70 % → 0 % */
+  --gradient-hero: linear-gradient(to top, rgb(59 42 38 / 0.7) 0%, rgb(59 42 38 / 0.7) 35%, rgb(59 42 38 / 0) 75%);
+  --color-backdrop: rgb(59 42 38 / 0.55);
+
+  /* --- Tipografía -------------------------------------------------------- */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --weight-heading: 500;
+  --weight-body: 500;   /* Quicksand nunca en 300 */
+  --weight-strong: 600; /* etiquetas y botones */
+
+  /* Escala fluida entre 360 px y 1280 px de ancho.
+     Mobile: ratio 1.25 desde 16 px. Desktop: ratio 1.333 desde 17 px. */
+  --text-sm: 0.875rem;                                           /* 14 px, solo etiquetas */
+  --text-base: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);     /* 16 → 17 */
+  --text-lg: clamp(1.25rem, 1.1848rem + 0.2899vw, 1.4167rem);    /* 20 → 22.7 */
+  --text-xl: clamp(1.5625rem, 1.4353rem + 0.5652vw, 1.8875rem);  /* 25 → 30.2 */
+  --text-2xl: clamp(1.9531rem, 1.7318rem + 0.9837vw, 2.5188rem); /* 31.3 → 40.3 */
+  --text-3xl: clamp(2.4414rem, 2.0833rem + 1.5913vw, 3.3563rem); /* 39.1 → 53.7 */
+
+  --leading-tight: 1.15; /* titulares */
+  --leading-body: 1.6;   /* texto */
+  --tracking-label: 0.14em;
+
+  /* --- Espaciado (base 4 px) ---------------------------------------------- */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem;  /* 8 */
+  --space-3: 1rem;    /* 16 */
+  --space-4: 1.5rem;  /* 24 */
+  --space-5: 2rem;    /* 32 */
+  --space-6: 3rem;    /* 48 */
+  --space-7: 4rem;    /* 64 */
+  --space-8: 6rem;    /* 96 */
+
+  --gutter: clamp(1.25rem, 0.76rem + 2.17vw, 2.5rem);     /* padding lateral 20 → 40 */
+  --space-section: clamp(4rem, 3.22rem + 3.48vw, 6rem);   /* aire entre secciones 64 → 96 */
+
+  /* --- Layout --------------------------------------------------------- */
+  --container-max: 72rem; /* 1152 px */
+  --measure: 34rem;       /* ancho máximo de lectura (~65 caracteres) */
+  --header-h: 4rem;
+  --tap-min: 2.75rem;     /* 44 px: área táctil mínima */
+  --tap-comfort: 3rem;    /* 48 px: botones principales */
+
+  /* --- Elementos de identidad -------------------------------------------- */
+  --line-gold-width: 5rem;  /* 80 px */
+  --line-gold-height: 3px;
+
+  /* --- Radios --------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* --- Sombras (solo elementos flotantes) ------------------------------ */
+  --shadow-float: 0 4px 16px rgb(59 42 38 / 0.24);
+  --shadow-panel: -8px 0 32px rgb(59 42 38 / 0.16);
+
+  /* --- Movimiento ----------------------------------------------------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- Capas ---------------------------------------------------------- */
+  --z-header: 10;
+  --z-float: 20;
+}
+
+/* Breakpoints (las media queries no aceptan variables; documentados acá):
+   sm  35rem  (560 px)  celular grande
+   md  48rem  (768 px)  tablet
+   lg  64rem  (1024 px) compu
+   xl  80rem  (1280 px) compu grande */

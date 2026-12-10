@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es-AR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vir Benavides | Velas de soja y aromas hechos a mano en Olivos</title>
+  <meta name="description" content="Velas de soja, home sprays y difusores hechos a mano en Olivos. Elegí tus productos y aromas, armá tu consulta y enviala por WhatsApp. Con refill y regalos para empresas.">
+  <meta name="theme-color" content="#f7f1ec">
+
+  <!-- TODO: activar cuando haya dominio definitivo (canonical, og:url, og:image y url del JSON-LD deben ser absolutas). -->
+  <!-- <link rel="canonical" href="https://DOMINIO/"> -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Vir Benavides">
+  <meta property="og:title" content="Vir Benavides | Velas de soja y aromas hechos a mano">
+  <meta property="og:description" content="Velas de soja, home sprays y difusores hechos a mano en Olivos. Con refill: tu envase vuelve.">
+  <!-- <meta property="og:url" content="https://DOMINIO/"> -->
+  <!-- <meta property="og:image" content="https://DOMINIO/assets/img/og-image.jpg"> TODO: foto 1200 × 630 -->
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- TODO: apple-touch-icon.png 180 × 180 -->
+
+  <!-- Fuente del titular del inicio: se precarga para no demorar el LCP -->
+  <link rel="preload" href="assets/fonts/playfair-display-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Vir Benavides",
+    "description": "Velas de soja, home sprays, difusores y aromatizantes de auto hechos a mano. Servicio de refill y velas en recipientes propios. Retiro en Olivos.",
+    "slogan": "Aromas que vuelven.",
+    "telephone": "+54 9 11 6224-4052",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Olivos",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Olivos, Buenos Aires"
+    },
+    "sameAs": ["https://www.instagram.com/virbenavides_/"]
+  }
+  </script>
+  <!-- TODO JSON-LD: sumar "url" e "image" absolutas cuando haya dominio y fotos. -->
+
+  <!-- Marca que hay JS antes de pintar (evita mostrar controles que no funcionarían) -->
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script type="module" src="js/cart-ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============================== Encabezado ============================== -->
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Vir Benavides</span> 
+      </a>
+
+      <nav class="site-nav" aria-label="Principal">
+        <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+        <ul class="site-nav__list" id="menu-principal">
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#refill">Refill</a></li>
+          <li><a href="#fragancias">Fragancias</a></li>
+          <li><a href="#empresas">Empresas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón único del carrito: flota abajo en celular y se ubica en el encabezado en compu (CSS). -->
+      <button class="cart-button" type="button" aria-haspopup="dialog" aria-controls="consulta" data-cart-open>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="cart-button__label">Tu consulta</span>
+        <span class="cart-button__count" data-cart-count>0</span>
+        <span class="visually-hidden" data-cart-count-word>productos</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Anuncios para lectores de pantalla (fuera del panel) -->
+  <p class="visually-hidden" aria-live="polite" data-cart-status></p>
+
+  <main id="contenido">
+
+    <!-- ============================== Inicio ============================== -->
+    <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
+      <picture class="hero__media">
+        <!-- TODO: foto real del producto, con <source type="image/avif"> y <source type="image/webp"> con srcset (celular y compu) -->
+        <img src="assets/img/placeholder.svg" width="600" height="800"
+             alt="Vela de soja encendida sobre mármol claro con luz natural de mañana (foto pendiente)"
+             fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__content container">
+        <p class="label label--on-photo">Velas de soja y aromas hechos a mano</p>
+        <h1 class="hero__title" id="inicio-titulo">Un aroma que le da identidad a tu casa.</h1>
+        <p class="hero__text">Velas de soja, home sprays y difusores hechos a mano en Olivos. Con refill, para que tu aroma vuelva.</p>
+        <a class="btn btn--inverse" href="#productos">Ver productos</a>
+      </div>
+    </section>
+
+    <!-- ============================== Productos ============================== -->
+    <section class="section section--crema" id="productos" aria-labelledby="productos-titulo">
+      <div class="container">
+        <header class="section-header">
+          <p class="label">Productos</p>
+          <h2 id="productos-titulo">Elegí tu producto y tu aroma.</h2>
+          <span class="gold-line" aria-hidden="true"></span>
+        </header>
+
+        <ol class="steps" role="list">
+          <li>Elegí productos y aromas, y agregalos a tu consulta.</li>
+          <li>Enviá la consulta por WhatsApp.</li>
+          <li>Vir te pasa los precios y coordina el retiro en Olivos.</li>
+        </ol>
+
+        <noscript>
+          <p class="notice">Para armar tu consulta necesitás tener JavaScript activado. También podés escribirle a Vir por <a href="https://www.instagram.com/virbenavides_/" rel="noopener">Instagram</a>.</p>
+        </noscript>
+
+        <!--
+          Tarjeta de producto (ver docs/COMPONENT_LIBRARY.md → Product card).
+          El carrito lee data-id, data-name y data-type, y el aroma del <select>.
+          TODO: todos los productos son ficticios; reemplazar nombre, descripción, aromas y foto.
+        -->
+        <ul class="product-grid" role="list">
+          <li>
+            <article class="product-card" data-id="vela-formato-1" data-name="Vela de soja [Formato 1]" data-type="Vela de soja">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Vela de soja [Formato 1] (foto pendiente)">
+              <p class="label">Vela de soja</p>
+              <h3 class="product-card__title">Vela de soja [Formato 1]</h3>
+              <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-vela-formato-1">Aroma</label>
+                <select class="select" id="aroma-vela-formato-1" name="aroma" required aria-describedby="aroma-vela-formato-1-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-vela-formato-1-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card" data-id="vela-formato-2" data-name="Vela de soja [Formato 2]" data-type="Vela de soja">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Vela de soja [Formato 2] (foto pendiente)">
+              <p class="label">Vela de soja</p>
+              <h3 class="product-card__title">Vela de soja [Formato 2]</h3>
+              <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-vela-formato-2">Aroma</label>
+                <select class="select" id="aroma-vela-formato-2" name="aroma" required aria-describedby="aroma-vela-formato-2-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-vela-formato-2-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card" data-id="vela-formato-3" data-name="Vela de soja [Formato 3]" data-type="Vela de soja">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Vela de soja [Formato 3] (foto pendiente)">
+              <p class="label">Vela de soja</p>
+              <h3 class="product-card__title">Vela de soja [Formato 3]</h3>
+              <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-vela-formato-3">Aroma</label>
+                <select class="select" id="aroma-vela-formato-3" name="aroma" required aria-describedby="aroma-vela-formato-3-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-vela-formato-3-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card" data-id="home-spray" data-name="Home spray" data-type="Home spray">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Home spray con línea dorada sobre bandeja dorada (foto pendiente)">
+              <p class="label">Home spray</p>
+              <h3 class="product-card__title">Home spray</h3>
+              <p class="product-card__text">Tu aroma en cada ambiente. El envase se rellena.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-home-spray">Aroma</label>
+                <select class="select" id="aroma-home-spray" name="aroma" required aria-describedby="aroma-home-spray-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-home-spray-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card" data-id="difusor" data-name="Difusor" data-type="Difusor">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Difusor de aromas sobre madera clara (foto pendiente)">
+              <p class="label">Difusor</p>
+              <h3 class="product-card__title">Difusor</h3>
+              <!-- TODO: descripción del difusor -->
+              <p class="product-card__text">Aroma constante para un ambiente de tu casa.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-difusor">Aroma</label>
+                <select class="select" id="aroma-difusor" name="aroma" required aria-describedby="aroma-difusor-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-difusor-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card" data-id="aromatizante-auto" data-name="Aromatizante de auto" data-type="Aromatizante de auto">
+              <img class="product-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="Aromatizante de auto sobre lino crema (foto pendiente)">
+              <p class="label">Aromatizante de auto</p>
+              <h3 class="product-card__title">Aromatizante de auto</h3>
+              <!-- TODO: descripción del aromatizante de auto -->
+              <p class="product-card__text">Tu aroma también en el auto.</p>
+              <form class="product-card__form" novalidate>
+                <label class="field-label" for="aroma-aromatizante-auto">Aroma</label>
+                <select class="select" id="aroma-aromatizante-auto" name="aroma" required aria-describedby="aroma-aromatizante-auto-error">
+                  <option value="">Elegí un aroma</option>
+                  <option>[Blend 1]</option>
+                  <option>[Blend 2]</option>
+                  <option>[Blend 3]</option>
+                  <option>[Blend 4]</option>
+                  <option>Que Vir lo elija</option>
+                </select>
+                <p class="field-error" id="aroma-aromatizante-auto-error" hidden>Elegí un aroma para agregarlo.</p>
+                <button class="btn btn--primary btn--block" type="submit">Agregar a la consulta</button>
+              </form>
+            </article>
+          </li>
+        </ul>
+
+        <p class="section-note">Los precios se pasan por consulta. Enviarla no te compromete a comprar.</p>
+      </div>
+    </section>
+
+    <!-- ============================== Refill (pico cacao) ============================== -->
+    <section class="section section--cacao" id="refill" aria-labelledby="refill-titulo">
+      <div class="container split">
+        <img class="split__media" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+             alt="Envase de vela vacío junto al mismo envase recién rellenado (foto pendiente)">
+        <div class="split__content">
+          <header class="section-header section-header--start">
+            <p class="label">Refill</p>
+            <h2 id="refill-titulo">Tu envase vuelve.</h2>
+            <span class="gold-line" aria-hidden="true"></span>
+          </header>
+          <p>Cuando se termina tu vela, Vir Benavides la rellena con tu aroma favorito. Los home sprays también se rellenan.</p>
+
+          <h3>Tu propio recipiente</h3>
+          <p>Vidrio, cerámica o metal, de cualquier tamaño. Vir lo convierte en una vela de soja con el aroma que elijas.</p>
+          <p class="cta-lead">Traé tu recipiente y te decimos si sirve.</p>
+          <!-- href se completa desde js/config.js; sin JS queda el Instagram -->
+          <a class="btn btn--inverse" data-wa="refill" href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Fragancias ============================== -->
+    <section class="section section--crema" id="fragancias" aria-labelledby="fragancias-titulo">
+      <div class="container">
+        <header class="section-header">
+          <p class="label">Fragancias</p>
+          <h2 id="fragancias-titulo">Blends propios, con sus notas.</h2>
+          <span class="gold-line" aria-hidden="true"></span>
+          <p>Vir combina sus aromas para crear blends que duran y no huelen artificiales.</p>
+        </header>
+
+        <!-- TODO: nombres de blends, notas y fotos reales -->
+        <ul class="blend-grid" role="list">
+          <li>
+            <article class="blend-card">
+              <img class="blend-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="[Blend 1] (foto pendiente)">
+              <h3 class="blend-card__title">[Blend 1]</h3>
+              <p class="blend-card__notes">Notas: [TODO]</p>
+            </article>
+          </li>
+          <li>
+            <article class="blend-card">
+              <img class="blend-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="[Blend 2] (foto pendiente)">
+              <h3 class="blend-card__title">[Blend 2]</h3>
+              <p class="blend-card__notes">Notas: [TODO]</p>
+            </article>
+          </li>
+          <li>
+            <article class="blend-card">
+              <img class="blend-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="[Blend 3] (foto pendiente)">
+              <h3 class="blend-card__title">[Blend 3]</h3>
+              <p class="blend-card__notes">Notas: [TODO]</p>
+            </article>
+          </li>
+          <li>
+            <article class="blend-card">
+              <img class="blend-card__img" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+                   alt="[Blend 4] (foto pendiente)">
+              <h3 class="blend-card__title">[Blend 4]</h3>
+              <p class="blend-card__notes">Notas: [TODO]</p>
+            </article>
+          </li>
+        </ul>
+
+        <figure class="quote">
+          <blockquote>
+            <p>Hacé tu magia.</p>
+          </blockquote>
+          <figcaption>Así le dicen a Vir muchas clientas que vuelven, y la dejan elegir el blend. En cada producto podés elegir «Que Vir lo elija».</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== Empresas (rosa) ============================== -->
+    <section class="section section--rosa" id="empresas" aria-labelledby="empresas-titulo">
+      <div class="container split split--reverse">
+        <img class="split__media" src="assets/img/placeholder.svg" width="600" height="800" loading="lazy" decoding="async"
+             alt="Regalo corporativo con velas de soja y home spray (foto pendiente)">
+        <div class="split__content">
+          <header class="section-header section-header--start">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <p class="label">Empresas e inmobiliarias</p>
+            <h2 id="empresas-titulo">Regalos corporativos a medida.</h2>
+            <span class="gold-line" aria-hidden="true"></span>
+          </header>
+          <p>Para tu equipo, para tus clientes o para dar la bienvenida a un nuevo hogar. Vir Benavides arma regalos con personalidad, en las cantidades que necesites.</p>
+          <p class="cta-lead">Te asesoramos para elegir el regalo ideal para tu equipo.</p>
+          <a class="btn btn--primary" data-wa="empresas" href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Contacto ============================== -->
+    <section class="section section--crema" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="container container--narrow">
+        <header class="section-header">
+          <p class="label">Contacto</p>
+          <h2 id="contacto-titulo">Preguntas frecuentes</h2>
+          <span class="gold-line" aria-hidden="true"></span>
+        </header>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary>¿Hacen envíos?</summary>
+            <p>No. Los productos son frágiles, por eso se retiran en Olivos. El día y el horario se coordinan por WhatsApp.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Por qué no están los precios?</summary>
+            <p>Los precios varían y se pasan por consulta. Enviar la consulta no te compromete a comprar.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Qué recipientes sirven para hacer una vela?</summary>
+            <p>Vidrio, cerámica o metal, de cualquier tamaño. Traé tu recipiente y te decimos si sirve.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿El aroma dura?</summary>
+            <p>Las velas son de soja y están hechas a mano. Con tu consulta, Vir te pasa consejos de uso para que perfumen hasta el final.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cómo pido el refill?</summary>
+            <p>Pedí el refill de tu blend por mensaje. Vir te dice cuándo llevar tu envase.</p>
+          </details>
+          <!-- TODO: "¿Cuánto tarda?" cuando estén definidos los tiempos de preparación -->
+        </div>
+
+        <aside class="cta-block" aria-labelledby="contacto-cta-titulo">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h3 class="cta-block__title" id="contacto-cta-titulo">¿Dudas? Escribinos.</h3>
+          <p>Escribinos y te ayudamos a elegir tu aroma.</p>
+          <a class="btn btn--primary" data-wa="general" href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <ul class="contact-list" role="list">
+            <li>Retiro en Olivos, Buenos Aires. Se coordina por WhatsApp.</li>
+            <li>Instagram: <a href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">@virbenavides_</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== Pie ============================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <p class="site-footer__signature">Aromas que vuelven.</p>
+      <p><a href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">@virbenavides_</a></p>
+      <p class="site-footer__legal">© 2026 Vir Benavides. Olivos, Buenos Aires.</p>
+    </div>
+  </footer>
+
+  <!-- ============================== Panel del carrito ============================== -->
+  <dialog class="cart-panel" id="consulta" aria-labelledby="consulta-titulo">
+    <div class="cart-panel__header">
+      <h2 class="cart-panel__title" id="consulta-titulo">Tu consulta</h2>
+      <button class="icon-button" type="button" data-cart-close>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="visually-hidden">Cerrar</span>
+      </button>
+    </div>
+
+    <div class="cart-panel__body">
+      <div class="cart-empty" data-cart-empty>
+        <p>Todavía no agregaste productos.</p>
+        <a href="#productos" data-cart-close>Ver productos</a>
+      </div>
+
+      <ol class="cart-lines" role="list" data-cart-lines></ol>
+
+      <div class="cart-panel__note-field" data-cart-filled>
+        <label class="field-label" for="aclaraciones">Aclaraciones (opcional)</label>
+        <textarea class="textarea" id="aclaraciones" rows="3" maxlength="500"
+                  placeholder="Por ejemplo: es para regalo, retiro el sábado."></textarea>
+      </div>
+    </div>
+
+    <div class="cart-panel__footer" data-cart-filled>
+      <p class="cart-panel__hint">Vir te responde con los precios y coordina el retiro en Olivos.</p>
+      <a class="btn btn--primary btn--block" data-cart-send href="#" target="_blank" rel="noopener">Enviar consulta por WhatsApp</a>
+      <div class="cart-clear" data-cart-clear-area>
+        <button class="btn-link" type="button" data-cart-clear>Vaciar consulta</button>
+        <p class="cart-clear__confirm" data-cart-clear-confirm hidden>
+          <span>¿Vaciar la consulta?</span>
+          <button class="btn-link" type="button" data-cart-clear-yes>Sí, vaciar</button>
+          <button class="btn-link" type="button" data-cart-clear-no>No</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- Anuncios para lectores de pantalla mientras el panel está abierto -->
+    <p class="visually-hidden" aria-live="polite" data-cart-status-panel></p>
+  </dialog>
+
+  <!-- Línea del carrito: cart-ui.js la clona y completa -->
+  <template id="cart-line-template">
+    <li class="cart-line">
+      <div class="cart-line__info">
+        <p class="cart-line__name" data-line-name></p>
+        <p class="cart-line__aroma" data-line-aroma></p>
+      </div>
+      <div class="stepper" role="group" data-line-group>
+        <button class="stepper__btn" type="button" data-line-dec><span aria-hidden="true">−</span><span class="visually-hidden" data-line-dec-label></span></button>
+        <span class="stepper__value" data-line-qty></span>
+        <button class="stepper__btn" type="button" data-line-inc><span aria-hidden="true">+</span><span class="visually-hidden" data-line-inc-label></span></button>
+      </div>
+      <button class="btn-link cart-line__remove" type="button" data-line-remove>Quitar<span class="visually-hidden" data-line-remove-label></span></button>
+    </li>
+  </template>
+</body>
+</html>

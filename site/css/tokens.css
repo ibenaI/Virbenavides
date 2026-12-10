@@ -54,8 +54,9 @@
   --color-btn-inverse-bg: var(--color-crema);
   --color-btn-inverse-text: var(--color-cacao);
 
-  /* Degradado de la foto del inicio: cacao 70 % → 0 % */
-  --gradient-hero: linear-gradient(to top, rgb(59 42 38 / 0.7) 0%, rgb(59 42 38 / 0.7) 35%, rgb(59 42 38 / 0) 75%);
+  /* Degradado de la foto del inicio: cacao 70 % → 0 %.
+     El tramo al 70 % cubre todo el bloque de texto (contraste 4.7:1 como peor caso). */
+  --gradient-hero: linear-gradient(to top, rgb(59 42 38 / 0.7) 0%, rgb(59 42 38 / 0.7) 62%, rgb(59 42 38 / 0) 100%);
   --color-backdrop: rgb(59 42 38 / 0.55);
 
   /* --- Tipografía -------------------------------------------------------- */
@@ -67,13 +68,14 @@
   --weight-strong: 600; /* etiquetas y botones */
 
   /* Escala fluida entre 360 px y 1280 px de ancho.
-     Mobile: ratio 1.25 desde 16 px. Desktop: ratio 1.333 desde 17 px. */
-  --text-sm: 0.875rem;                                           /* 14 px, solo etiquetas */
-  --text-base: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);     /* 16 → 17 */
-  --text-lg: clamp(1.25rem, 1.1848rem + 0.2899vw, 1.4167rem);    /* 20 → 22.7 */
-  --text-xl: clamp(1.5625rem, 1.4353rem + 0.5652vw, 1.8875rem);  /* 25 → 30.2 */
-  --text-2xl: clamp(1.9531rem, 1.7318rem + 0.9837vw, 2.5188rem); /* 31.3 → 40.3 */
-  --text-3xl: clamp(2.4414rem, 2.0833rem + 1.5913vw, 3.3563rem); /* 39.1 → 53.7 */
+     Público mayormente adulto mayor: texto de lectura de 18 px como mínimo.
+     Mobile: ratio 1.2 desde 18 px. Desktop: ratio 1.25 desde 19 px. */
+  --text-sm: 0.9375rem;                                          /* 15 px, solo etiquetas en mayúsculas */
+  --text-base: clamp(1.125rem, 1.1006rem + 0.1087vw, 1.1875rem); /* 18 → 19 */
+  --text-lg: clamp(1.35rem, 1.2974rem + 0.2337vw, 1.4844rem);    /* 21.6 → 23.8 */
+  --text-xl: clamp(1.62rem, 1.5278rem + 0.4098vw, 1.8555rem);    /* 25.9 → 29.7 */
+  --text-2xl: clamp(1.9438rem, 1.7968rem + 0.6533vw, 2.3194rem); /* 31.1 → 37.1 */
+  --text-3xl: clamp(2.3325rem, 2.1107rem + 0.9859vw, 2.8994rem); /* 37.3 → 46.4 */
 
   --leading-tight: 1.15; /* titulares */
   --leading-body: 1.6;   /* texto */
@@ -95,9 +97,9 @@
   /* --- Layout --------------------------------------------------------- */
   --container-max: 72rem; /* 1152 px */
   --measure: 34rem;       /* ancho máximo de lectura (~65 caracteres) */
-  --header-h: 4rem;
-  --tap-min: 2.75rem;     /* 44 px: área táctil mínima */
-  --tap-comfort: 3rem;    /* 48 px: botones principales */
+  --header-h: 4.5rem;
+  --tap-min: 3rem;        /* 48 px: área táctil mínima (WCAG pide 44; margen para manos menos precisas) */
+  --tap-comfort: 3.5rem;  /* 56 px: botones principales */
 
   /* --- Elementos de identidad -------------------------------------------- */
   --line-gold-width: 5rem;  /* 80 px */
@@ -116,11 +118,13 @@
   /* --- Movimiento ----------------------------------------------------- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --toast-duration: 8s; /* tiempo de lectura holgado para el aviso de "agregado" */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* --- Capas ---------------------------------------------------------- */
   --z-header: 10;
   --z-float: 20;
+  --z-toast: 30;
 }
 
 /* Breakpoints (las media queries no aceptan variables; documentados acá):

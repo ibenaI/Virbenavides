@@ -11,7 +11,7 @@
 - Cliente: Vir Benavides (@virbenavides_)
 - Industria: velas de soja y aromas artesanales para el hogar
 - Fecha de inicio: 2026-12-09
-- Última actualización: 2026-12-09
+- Última actualización: 2026-12-10
 
 ### Objetivo Principal
 Generar consultas de compra por WhatsApp ya ordenadas (productos, aromas y cantidades) para que Vir cotice y coordine el retiro en Olivos.
@@ -23,14 +23,14 @@ Generar consultas de compra por WhatsApp ya ordenadas (productos, aromas y canti
 - [x] Discovery
 - [x] Diseño
 - [x] Desarrollo
-- [ ] Optimización (pendiente de fotos reales)
-- [ ] QA
-- [ ] Producción
+- [x] Optimización (con contenido provisorio; repetir con fotos reales)
+- [x] QA (aprobado para contenido provisorio; ver docs/QA_CHECKLIST.md)
+- [x] Producción (https://virbenavides.vercel.app, sin dominio propio)
 - [ ] Finalizado
 
 ### Progreso estimado
 ```txt
-70% — sitio funcional completo con contenido provisorio (productos, blends y fotos)
+85% — sitio publicado, optimizado y auditado; falta contenido real (catálogo, blends, fotos) y dominio
 ```
 
 ---
@@ -55,8 +55,10 @@ Generar consultas de compra por WhatsApp ya ordenadas (productos, aromas y canti
 - [x] CTA principal: WhatsApp con carrito + CTA directos de refill, empresas y general
 - [ ] Analytics (trackEvent preparada en js/track.js, sin conectar)
 - [x] SEO Metadata (title, description, Open Graph parcial)
-- [x] Schema Markup (Store, Olivos)
+- [x] Schema Markup (Store + FAQPage)
 - [ ] Sitemap (requiere dominio)
+- [x] Guía de pasos, aviso al agregar, vista previa del mensaje y recordatorio de WhatsApp (público mayor)
+- [x] Página 404, apple-touch-icon, vercel.json
 - [x] Robots
 
 ---
@@ -68,7 +70,7 @@ HTML, CSS y JS puro (módulos ES), sin build. Ver AGENTS.md → "Stack y convenc
 Servidor local: `python -m http.server 8000 -d site`.
 
 ### Deploy
-Pendiente. Publicar la carpeta `site/` (Netlify, Cloudflare Pages o GitHub Pages).
+Vercel, Root Directory `site`. Repositorio: https://github.com/ibenaI/Virbenavides
 
 ### Dominio
 Pendiente.
@@ -89,9 +91,9 @@ Ver docs/COMPONENT_LIBRARY.md.
 ## Decisiones importantes
 Ver docs/DECISIONS.md. Las más relevantes para quien retoma:
 
-1. Tarjetas de producto escritas en el HTML; el carrito lee data-id, data-name, data-type y el select de aroma. El número de WhatsApp vive solo en js/config.js.
-2. Las objeciones se responden con preguntas frecuentes dentro de Contacto, una nota bajo la grilla y tres pasos de "cómo pedir".
-3. La V del logo es un SVG trazado del PNG original, mostrado con máscara CSS.
+1. Público mayormente adulto mayor (2026-12-10): texto de 18 px, áreas táctiles de 48 px, guía de pasos y feedback visible en cada acción. Cualquier cambio de UI debe respetarlo.
+2. Tarjetas de producto escritas en el HTML; el carrito lee data-id, data-name, data-type y el select de aroma. El número de WhatsApp vive solo en js/config.js.
+3. Si cambia el texto de un botón, actualizar la guía "Cómo hacer tu consulta" y la pregunta frecuente que lo nombran (y el JSON-LD FAQPage).
 
 ---
 
@@ -131,7 +133,7 @@ Ver docs/TASKS.md. Las 3 más urgentes:
 ## SEO — estado actual
 - [x] Title optimizado
 - [x] Meta Description
-- [ ] Open Graph (falta og:url y og:image)
+- [ ] Open Graph (falta og:url y og:image: requieren dominio)
 - [x] Schema
 - [ ] Sitemap
 - [x] Robots
@@ -139,7 +141,8 @@ Ver docs/TASKS.md. Las 3 más urgentes:
 - [x] Alt Text (provisorios, revisar con fotos reales)
 
 ## Performance — estado actual
-- [ ] Imágenes optimizadas (placeholder SVG)
+- [ ] Imágenes optimizadas (placeholder SVG; plantilla lista en COMPONENT_LIBRARY.md)
+- Lighthouse celular 2026-12-10: Rendimiento 99, Accesibilidad 100, Buenas prácticas 100, SEO 100 (LCP 2.0 s, CLS 0)
 - [x] Lazy Loading
 - [x] CLS controlado (width/height en todas las imágenes, fuentes con swap)
 - [x] LCP optimizado (fetchpriority en el inicio, Playfair precargada)
@@ -169,10 +172,10 @@ No hay.
 No hay diseño del sitio.
 
 ### Repositorio
-Pendiente.
+https://github.com/ibenaI/Virbenavides
 
 ### Producción
-Pendiente.
+https://virbenavides.vercel.app (dominio propio pendiente)
 
 ---
 
@@ -203,8 +206,8 @@ Antes de realizar cambios:
 
 ## Resumen Final
 
-- Estado del proyecto: sitio funcional completo con contenido provisorio.
-- Qué funciona: todas las secciones, carrito con persistencia y envío por WhatsApp, CTA directos, menú, accesibilidad de teclado y lector de pantalla.
+- Estado del proyecto: publicado en Vercel, optimizado y auditado, con contenido provisorio.
+- Qué funciona: todas las secciones, carrito con persistencia y envío por WhatsApp, guía paso a paso, aviso al agregar, vista previa del mensaje, CTA directos, menú, 404, accesibilidad de teclado y lector de pantalla.
 - Qué falta: catálogo, blends y fotos reales; dominio y deploy; analítica.
 - Riesgos: sin fotos reales el inicio pierde fuerza; el carrito se pierde si la visitante cambia de navegador.
 - Próximas acciones recomendadas: cargar catálogo y fotos, publicar, conectar analítica.

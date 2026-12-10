@@ -40,8 +40,11 @@ Fuente única de reglas para cualquier agente de IA (Claude Code, Codex, u otro)
   ```
   site/
     index.html           contenido completo (tarjetas de producto escritas en HTML)
+    404.html             página de error (rutas absolutas)
     favicon.svg
+    apple-touch-icon.png 180 × 180, generado desde logo-v.svg
     robots.txt
+    vercel.json          caché de fuentes y cabeceras de seguridad (Vercel usa site/ como Root Directory)
     css/tokens.css       tokens de docs/DESIGN_SYSTEM.md + @font-face
     css/styles.css       base → utilidades → componentes → secciones (mobile first, min-width)
     js/config.js         número de WhatsApp y mensajes predefinidos

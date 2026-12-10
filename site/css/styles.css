@@ -78,6 +78,12 @@ svg {
   height: auto;
 }
 
+/* <picture> no agrega una caja: el <img> sigue siendo la celda de la grilla o
+   del flex en tarjetas y bloques de dos columnas (ver plantilla en COMPONENT_LIBRARY.md). */
+picture:not(.hero__media) {
+  display: contents;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;
@@ -253,19 +259,26 @@ button {
   text-underline-offset: 0.2em;
 }
 
-.icon-button {
-  display: inline-grid;
-  place-items: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  padding: 0;
-  border: 0;
+/* Botón de cerrar con texto visible: un ícono solo no es claro para todas las personas */
+.close-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-full);
   background: none;
+  font-weight: var(--weight-strong);
+}
+
+.close-button .icon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 @media (hover: hover) {
-  .icon-button:hover {
+  .close-button:hover {
     background: var(--color-rosa);
   }
 }
@@ -275,6 +288,12 @@ button {
   display: block;
   margin-bottom: var(--space-1);
   font-weight: var(--weight-strong);
+}
+
+/* Ayuda visible debajo del label (en lugar de placeholder, que desaparece al escribir) */
+.field-hint {
+  margin-bottom: var(--space-2);
+  color: var(--color-malva);
 }
 
 .select,
@@ -605,18 +624,53 @@ button {
 }
 
 /* --- Productos --------------------------------------------------------- */
+
+/* Guía "Cómo hacer tu consulta" */
+.how-to {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  margin: 0 auto var(--space-7);
+  padding: var(--space-5) var(--space-4);
+  border: 1.5px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+}
+
+.how-to__title {
+  text-align: center;
+}
+
+.how-to__tip {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-divider);
+  text-align: center;
+}
+
+.how-to__tip a {
+  font-weight: var(--weight-strong);
+}
+
+@media (min-width: 48rem) {
+  .how-to {
+    max-width: none;
+    padding: var(--space-6);
+  }
+}
+
 .steps {
   display: grid;
-  gap: var(--space-3);
-  max-width: var(--measure);
-  margin: 0 auto var(--space-6);
+  gap: var(--space-4);
   counter-reset: paso;
+}
+
+.steps strong {
+  font-weight: var(--weight-strong);
 }
 
 .steps li {
   display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  align-items: center;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: start;
   gap: var(--space-3);
   counter-increment: paso;
 }
@@ -625,18 +679,18 @@ button {
   content: counter(paso);
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1.5px solid var(--color-malva);
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-full);
-  color: var(--color-malva);
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
   font-weight: var(--weight-strong);
+  font-size: var(--text-lg);
 }
 
 @media (min-width: 48rem) {
   .steps {
     grid-template-columns: repeat(3, 1fr);
-    max-width: none;
     gap: var(--space-5);
   }
 
@@ -646,6 +700,11 @@ button {
     justify-items: center;
     text-align: center;
   }
+}
+
+/* El aviso sin JS reemplaza a la guía (que nombra botones que no se ven) */
+.no-js .how-to {
+  display: none;
 }
 
 .notice {
@@ -674,10 +733,11 @@ button {
   }
 }
 
+/* Compu: 3 columnas (no 4). Con el texto más grande, 4 tarjetas quedan angostas,
+   y 6 productos arman dos filas completas. Ver DECISIONS.md. */
 @media (min-width: 64rem) {
   .product-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-6) var(--space-5);
+    gap: var(--space-7) var(--space-6);
   }
 }
 
@@ -993,9 +1053,11 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Anillo doble (crema + cacao): visible sobre fondos claros y sobre la foto del inicio */
 .cart-button:focus-visible {
-  outline-color: var(--color-cacao);
+  outline: 2px solid var(--color-cacao);
   outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--color-crema), var(--shadow-float);
 }
 
 .cart-button.is-bumped .cart-button__count {
@@ -1127,7 +1189,6 @@ button {
   grid-area: remove;
   justify-self: start;
   margin-left: calc(var(--space-2) * -1);
-  font-size: var(--text-sm);
 }
 
 .stepper {
@@ -1166,15 +1227,48 @@ button {
 .cart-panel__footer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--color-divider);
 }
 
 .cart-panel__hint {
-  color: var(--color-malva);
-  font-size: var(--text-sm);
-  text-align: center;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-oro);
+  background: var(--color-rosa);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.cart-panel__hint strong,
+.cart-sent strong {
+  font-weight: var(--weight-strong);
+}
+
+/* Recordatorio después de tocar "Enviar consulta" */
+.cart-sent {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-rosa);
+}
+
+/* Vista previa del mensaje de WhatsApp */
+.message-preview summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.message-preview__text {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-rosa);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .cart-clear {
@@ -1187,4 +1281,95 @@ button {
   align-items: center;
   justify-content: center;
   column-gap: var(--space-2);
+}
+
+/* --- Aviso "Agregado a tu consulta" ----------------------------------- */
+/* Celular: arriba del botón flotante del carrito. Compu: debajo del encabezado,
+   junto al botón del carrito. */
+.toast {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(3.5rem + 2 * var(--space-3) + env(safe-area-inset-bottom));
+  left: var(--gutter);
+  z-index: var(--z-toast);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-cacao);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-float);
+  animation: toast-in var(--duration-base) var(--ease-out);
+}
+
+.toast__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-cacao);
+}
+
+.toast__check {
+  stroke: var(--color-btn-text);
+}
+
+.toast__title {
+  font-weight: var(--weight-strong);
+}
+
+.toast__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.toast__open {
+  flex: 1 1 auto;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(1rem); opacity: 0; }
+}
+
+@media (min-width: 35rem) {
+  .toast {
+    left: auto;
+    width: 26rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .toast {
+    top: calc(var(--header-h) + var(--space-3));
+    bottom: auto;
+  }
+
+  @keyframes toast-in {
+    from { transform: translateY(-1rem); opacity: 0; }
+  }
+}
+
+/* ==========================================================================
+   6. Página 404
+   ========================================================================== */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 100svh;
+  padding: var(--space-7) var(--gutter);
+  text-align: center;
+}
+
+.not-found > p:not(.label) {
+  max-width: var(--measure);
+}
+
+.not-found__mark {
+  width: 2.5rem;
 }

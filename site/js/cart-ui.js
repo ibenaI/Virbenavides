@@ -19,6 +19,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const ADDED_FEEDBACK_MS = 2000;
+const TOAST_MS = 8000; // tiempo de lectura holgado; se pausa mientras el aviso tiene foco o puntero
 
 /* --------------------------------------------------------------------------
    Catálogo: productos y aromas válidos, leídos de las tarjetas
@@ -53,11 +54,14 @@ const noteField = $('#aclaraciones');
 const sendLink = $('[data-cart-send]', dialog);
 const clearButton = $('[data-cart-clear]', dialog);
 const clearConfirm = $('[data-cart-clear-confirm]', dialog);
+const preview = $('[data-cart-preview]', dialog);
+const sentNotice = $('[data-cart-sent]', dialog);
 const counters = $$('[data-cart-count]');
 const countWords = $$('[data-cart-count-word]');
 const cartButtons = $$('[data-cart-open]');
 const pageStatus = $('[data-cart-status]');
 const panelStatus = $('[data-cart-status-panel]', dialog);
+const toast = $('[data-toast]');
 
 const plural = (n) => (n === 1 ? 'producto' : 'productos');
 
@@ -154,13 +158,17 @@ function renderNote() {
   if (document.activeElement !== noteField) noteField.value = cart.getNota();
 }
 
-function renderSendLink() {
-  sendLink.href = whatsappLink(cart.buildMessage());
+function renderMessage() {
+  const message = cart.buildMessage();
+  sendLink.href = whatsappLink(message);
+  preview.textContent = message;
 }
 
 function render(reason) {
   renderCount();
-  renderSendLink();
+  renderMessage();
+  // Si la consulta cambia después de enviarla, el aviso de "enviada" ya no corresponde.
+  sentNotice.hidden = true;
   if (reason === 'nota') return;
   renderPanel();
   renderNote();
@@ -168,6 +176,45 @@ function render(reason) {
 
 cart.subscribe(render);
 render('init');
+
+/* --------------------------------------------------------------------------
+   Aviso "Agregado a tu consulta"
+   Visible y con acción directa: el contador solo no alcanza para que todas
+   las personas noten que el producto se agregó.
+   -------------------------------------------------------------------------- */
+let toastTimer;
+let toastReturnFocus = null;
+
+function startToastTimer() {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => hideToast(false), TOAST_MS);
+}
+
+function showToast({ title, text, returnFocus }) {
+  $('[data-toast-title]', toast).textContent = title;
+  $('[data-toast-text]', toast).textContent = text;
+  toastReturnFocus = returnFocus;
+  // Reinicia la animación de entrada si ya estaba visible
+  toast.hidden = true;
+  void toast.offsetWidth;
+  toast.hidden = false;
+  startToastTimer();
+}
+
+function hideToast(restoreFocus) {
+  clearTimeout(toastTimer);
+  const hadFocus = toast.contains(document.activeElement);
+  toast.hidden = true;
+  if (restoreFocus || hadFocus) toastReturnFocus?.focus();
+}
+
+// Mientras se lee o se toca, el aviso no se va.
+toast.addEventListener('pointerenter', () => clearTimeout(toastTimer));
+toast.addEventListener('pointerleave', () => { if (!toast.contains(document.activeElement)) startToastTimer(); });
+toast.addEventListener('focusin', () => clearTimeout(toastTimer));
+toast.addEventListener('focusout', (event) => { if (!toast.contains(event.relatedTarget)) startToastTimer(); });
+toast.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideToast(true); });
+$('[data-toast-close]', toast).addEventListener('click', () => hideToast(true));
 
 /* --------------------------------------------------------------------------
    Tarjetas de producto: "Agregar a la consulta"
@@ -206,9 +253,17 @@ for (const card of $$('[data-id]')) {
     bumpCounter();
 
     const total = cart.count();
+    const summary = `Tu consulta tiene ${total} ${plural(total)}.`;
     announce(result.capped
       ? `Llegaste al máximo de ${cart.maxQty} unidades de ${name}, ${aroma}.`
-      : `Agregaste ${name}, ${aroma}. Tu consulta tiene ${total} ${plural(total)}.`);
+      : `Agregaste ${name}, ${aroma}. ${summary}`);
+    showToast({
+      title: result.capped ? 'Ya tenés el máximo' : 'Agregado a tu consulta',
+      text: result.capped
+        ? `Podés pedir hasta ${cart.maxQty} unidades de ${name} – ${aroma}.`
+        : `${name} – ${aroma}. ${summary}`,
+      returnFocus: submit,
+    });
 
     submit.textContent = 'Agregado';
     submit.classList.add('is-added');
@@ -227,6 +282,7 @@ let opener = null;
 
 function openPanel(trigger) {
   opener = trigger;
+  hideToast(false);
   hideClearConfirm(false);
   dialog.showModal();
   document.documentElement.classList.add('is-locked');
@@ -238,6 +294,10 @@ dialog.addEventListener('close', () => {
 });
 
 cartButtons.forEach((button) => button.addEventListener('click', () => openPanel(button)));
+
+// "Ver mi consulta" del aviso: al cerrar el panel, el foco vuelve al botón del
+// carrito (el aviso ya no está visible).
+$('[data-toast-open]', toast).addEventListener('click', () => openPanel(cartButtons[0]));
 
 // Cerrar: botón ✕ y "Ver productos" del estado vacío (el enlace sigue su ancla).
 $$('[data-cart-close]', dialog).forEach((el) => el.addEventListener('click', () => {
@@ -289,6 +349,9 @@ sendLink.addEventListener('click', (event) => {
     productos: cart.count(),
     detalle: items.map((line) => `${line.id}|${line.aroma}|${line.qty}`).join(', '),
   });
+  // Recordatorio: en WhatsApp todavía falta tocar Enviar.
+  sentNotice.hidden = false;
+  announce('Se abrió WhatsApp con tu consulta. Tocá Enviar ahí para que le llegue a Vir.');
 });
 
 function showClearConfirm() {

@@ -197,3 +197,76 @@ UX y SEO.
 
 Affected files:
 site/index.html, site/css/styles.css
+
+## 2026-12-10
+
+Decision:
+Adaptar la experiencia a un público mayormente adulto mayor (dato del cliente): texto de lectura de 18 px como mínimo (escala 1.2 en celular, 1.25 en compu), áreas táctiles de 48 px como mínimo (56 px en botones principales) y encabezado de 72 px.
+
+Reason:
+Legibilidad y precisión al tocar. WCAG pide 44 px; se deja margen para manos menos precisas y vista cansada.
+
+Alternatives considered:
+Mantener 16 px y 44 px (cumple AA, pero queda justo para este público).
+
+Impact:
+Accesibilidad y UX. Las páginas son algo más largas; se compensa con la tarjeta horizontal de producto en celular.
+
+Affected files:
+site/css/tokens.css, docs/DESIGN_SYSTEM.md
+
+## 2026-12-10
+
+Decision:
+Guía didáctica en todo el recorrido:
+- Bloque "Cómo hacer tu consulta" con 3 pasos que nombran los botones tal cual aparecen en pantalla, más una ayuda para elegir aroma.
+- Aviso visible al agregar ("Agregado a tu consulta") con "Ver mi consulta" y "Seguir eligiendo". Dura 8 s y se pausa con foco o puntero.
+- En el panel: explicación de que en WhatsApp falta tocar Enviar, vista previa del mensaje y recordatorio después de tocar "Enviar consulta".
+- Botón "Cerrar" con texto visible; ayuda visible en el campo de aclaraciones (sin placeholder).
+- Preguntas frecuentes nuevas: "¿Cómo hago una consulta?" y "¿Y si no uso WhatsApp?".
+
+Reason:
+El punto de mayor pérdida es que la persona abra WhatsApp y no toque Enviar. El contador solo no alcanza para que todas las personas noten que algo se agregó. Los íconos solos no se entienden igual en todas las edades.
+
+Alternatives considered:
+Abrir el panel automáticamente al agregar (interrumpe la elección de más productos). Animaciones de aparición al hacer scroll (descartadas: desorientan y retrasan la lectura; motion-designer pide que el movimiento tenga función).
+
+Impact:
+Conversión: menos consultas que se quedan sin enviar. UX y accesibilidad: feedback visible y anunciado a lectores de pantalla.
+
+Affected files:
+site/index.html, site/js/cart-ui.js, site/css/styles.css
+
+## 2026-12-10
+
+Decision:
+Grilla de productos de 3 columnas en compu (no 4, como sugería DESIGN_REFERENCE.md).
+
+Reason:
+Con el texto más grande, 4 tarjetas quedan angostas; con 6 productos, 4 columnas dejaban una fila de 2 huérfana (hallazgo de design-critic).
+
+Alternatives considered:
+4 columnas desde 1440 px — se descarta hasta conocer el catálogo real.
+
+Impact:
+UI y legibilidad. Revisar cuando esté el catálogo final.
+
+Affected files:
+site/css/styles.css, docs/DESIGN_SYSTEM.md
+
+## 2026-12-10
+
+Decision:
+SEO y técnica sin dominio: title de 53 caracteres, description de 158, JSON-LD FAQPage (mismo texto que las preguntas de Contacto), apple-touch-icon, página 404 propia, precarga de las dos fuentes y vercel.json con caché de un año para las fuentes y cabeceras de seguridad. Canonical, og:url, og:image y sitemap siguen pendientes de dominio.
+
+Reason:
+Criterios de seo-specialist y performance-engineer. El degradado del inicio se amplió para cubrir todo el bloque de texto (accessibility-auditor: contraste sobre cualquier foto).
+
+Alternatives considered:
+Minificar CSS y JS — ahorra ~20 KB pero agrega un paso de build que el proyecto excluye; Vercel ya comprime.
+
+Impact:
+Lighthouse celular (servidor local): Rendimiento 99, Accesibilidad 100, Buenas prácticas 100, SEO 100. LCP 2.0 s, CLS 0, TBT 0 ms.
+
+Affected files:
+site/index.html, site/404.html, site/vercel.json, site/apple-touch-icon.png, site/css/tokens.css

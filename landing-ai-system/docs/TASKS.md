@@ -9,9 +9,8 @@
 ### Media prioridad
 - [ ] Fotos reales: inicio, 6 productos, refill, 4 blends, empresas. Exportar AVIF + WebP con srcset (celular y compu)
 - [ ] Dominio: activar canonical, og:url, og:image y url/image del JSON-LD
-- [ ] og-image 1200 × 630 y apple-touch-icon 180 × 180
+- [ ] og-image 1200 × 630 (con foto real; requiere dominio para la URL absoluta)
 - [ ] Conectar trackEvent a Plausible o Umami
-- [ ] Deploy de la carpeta site/ (Netlify / Cloudflare Pages / GitHub Pages)
 
 ### Baja prioridad
 - [ ] Tiempos de preparación (pregunta "¿Cuánto tarda?")
@@ -22,6 +21,8 @@
 - [ ] —
 
 ## Done
+- [x] Deploy en Vercel (Root Directory: site) — https://virbenavides.vercel.app
+- [x] Optimización y revisión con las 16 skills (2026-12-10): experiencia para público mayor (texto 18 px, áreas de 48 px, guía de pasos, aviso al agregar, vista previa y recordatorio de WhatsApp), FAQPage, 404, apple-touch-icon, vercel.json, QA_CHECKLIST ejecutado. Lighthouse celular 99/100/100/100
 - [x] Sistema de skills y contexto inicializado
 - [x] Etapa 2: carrito (config.js, track.js, cart.js, cart-ui.js), probado en Node y en Chrome sin interfaz
 - [x] Etapa 3: estilos de todas las secciones y del panel, revisados a 390, 768 y 1280 px
@@ -31,5 +32,9 @@
 - [ ] —
 
 ## Mejoras futuras
-- [ ] Con el catálogo real, revisar si la grilla de 4 columnas en compu deja filas incompletas (hoy 6 productos: 4 + 2)
+- [ ] Con el catálogo real, revisar la grilla de 3 columnas en compu (filas completas con múltiplos de 3)
+- [ ] Prueba social: fotos o mensajes de clientas, solo con permiso (BRAND_CONTEXT.md)
+- [ ] Refill: foto "antes y después" del envase (es la idea visual más fuerte de la marca y hoy es un placeholder)
+- [ ] Análisis de competencia (market-analyst): no hay URLs de competidores en PROJECT_CONTEXT.md
+- [ ] Probar en celulares reales dentro del navegador de Instagram, con personas mayores si es posible
 - [ ] QA final con contenido real (quality-reviewer → design-critic)

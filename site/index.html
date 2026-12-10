@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vir Benavides | Velas de soja y aromas hechos a mano en Olivos</title>
-  <meta name="description" content="Velas de soja, home sprays y difusores hechos a mano en Olivos. Elegí tus productos y aromas, armá tu consulta y enviala por WhatsApp. Con refill y regalos para empresas.">
+  <title>Velas de soja hechas a mano en Olivos | Vir Benavides</title>
+  <meta name="description" content="Velas de soja, home sprays y difusores hechos a mano en Olivos. Elegí productos y aromas y enviá tu consulta por WhatsApp. Con refill y regalos para empresas.">
   <meta name="theme-color" content="#f7f1ec">
 
   <!-- TODO: activar cuando haya dominio definitivo (canonical, og:url, og:image y url del JSON-LD deben ser absolutas). -->
@@ -20,10 +20,11 @@
   <!-- <meta property="og:image" content="https://DOMINIO/assets/img/og-image.jpg"> TODO: foto 1200 × 630 -->
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- TODO: apple-touch-icon.png 180 × 180 -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Fuente del titular del inicio: se precarga para no demorar el LCP -->
+  <!-- Las dos fuentes se ven en el primer pantallazo: se precargan para no demorar el LCP ni mover el texto -->
   <link rel="preload" href="assets/fonts/playfair-display-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 
@@ -49,6 +50,71 @@
   }
   </script>
   <!-- TODO JSON-LD: sumar "url" e "image" absolutas cuando haya dominio y fotos. -->
+  <!-- Preguntas frecuentes: mismo texto que la sección Contacto -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo hago una consulta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Elegí el aroma en cada producto y tocá «Agregar a la consulta». Después tocá «Tu consulta» y «Enviar consulta por WhatsApp». Se abre WhatsApp con el mensaje listo: solo tenés que tocar Enviar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hacen envíos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Los productos son frágiles, por eso se retiran en Olivos. El día y el horario se coordinan por WhatsApp."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué no están los precios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Los precios varían y se pasan por consulta. Enviar la consulta no te compromete a comprar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué recipientes sirven para hacer una vela?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vidrio, cerámica o metal, de cualquier tamaño. Traé tu recipiente y te decimos si sirve."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El aroma dura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las velas son de soja y están hechas a mano. Con tu consulta, Vir te pasa consejos de uso para que perfumen hasta el final."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo pido el refill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pedí el refill de tu blend por mensaje. Vir te dice cuándo llevar tu envase."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Y si no uso WhatsApp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Escribile a Vir por Instagram, a @virbenavides_."
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Marca que hay JS antes de pintar (evita mostrar controles que no funcionarían) -->
   <script>document.documentElement.classList.replace("no-js", "js");</script>
@@ -92,6 +158,23 @@
   <!-- Anuncios para lectores de pantalla (fuera del panel) -->
   <p class="visually-hidden" aria-live="polite" data-cart-status></p>
 
+  <!-- Aviso visible al agregar un producto. El lector de pantalla ya lo escucha por
+       data-cart-status, por eso este bloque no es una región aria-live. -->
+  <div class="toast" data-toast hidden>
+    <svg class="toast__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="11" fill="currentColor"/>
+      <path class="toast__check" d="m7 12.5 3.2 3.2L17 9" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="toast__body">
+      <p class="toast__title" data-toast-title>Agregado a tu consulta</p>
+      <p class="toast__text" data-toast-text></p>
+    </div>
+    <div class="toast__actions">
+      <button class="btn btn--primary toast__open" type="button" aria-haspopup="dialog" aria-controls="consulta" data-toast-open>Ver mi consulta</button>
+      <button class="btn-link" type="button" data-toast-close>Seguir eligiendo</button>
+    </div>
+  </div>
+
   <main id="contenido">
 
     <!-- ============================== Inicio ============================== -->
@@ -119,11 +202,16 @@
           <span class="gold-line" aria-hidden="true"></span>
         </header>
 
-        <ol class="steps" role="list">
-          <li>Elegí productos y aromas, y agregalos a tu consulta.</li>
-          <li>Enviá la consulta por WhatsApp.</li>
-          <li>Vir te pasa los precios y coordina el retiro en Olivos.</li>
-        </ol>
+        <!-- Guía paso a paso: nombra los botones tal cual aparecen en pantalla -->
+        <section class="how-to" id="como-pedir" aria-labelledby="como-pedir-titulo">
+          <h3 class="how-to__title" id="como-pedir-titulo">Cómo hacer tu consulta</h3>
+          <ol class="steps" role="list">
+            <li><p><strong>Elegí el aroma</strong> en el producto que te guste y tocá «Agregar a la consulta». Podés sumar varios.</p></li>
+            <li><p>Tocá <strong>«Tu consulta»</strong> para revisarla y después «Enviar consulta por WhatsApp».</p></li>
+            <li><p>Se abre WhatsApp con tu mensaje listo: <strong>tocá Enviar.</strong> Vir te responde con los precios y coordina el retiro en Olivos.</p></li>
+          </ol>
+          <p class="how-to__tip">¿No sabés qué aroma elegir? Mirá las notas de cada blend en <a href="#fragancias">Fragancias</a> o elegí «Que Vir lo elija».</p>
+        </section>
 
         <noscript>
           <p class="notice">Para armar tu consulta necesitás tener JavaScript activado. También podés escribirle a Vir por <a href="https://www.instagram.com/virbenavides_/" rel="noopener">Instagram</a>.</p>
@@ -143,7 +231,7 @@
               <h3 class="product-card__title">Vela de soja [Formato 1]</h3>
               <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-vela-formato-1">Aroma</label>
+                <label class="field-label" for="aroma-vela-formato-1">Elegí el aroma</label>
                 <select class="select" id="aroma-vela-formato-1" name="aroma" required aria-describedby="aroma-vela-formato-1-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -166,7 +254,7 @@
               <h3 class="product-card__title">Vela de soja [Formato 2]</h3>
               <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-vela-formato-2">Aroma</label>
+                <label class="field-label" for="aroma-vela-formato-2">Elegí el aroma</label>
                 <select class="select" id="aroma-vela-formato-2" name="aroma" required aria-describedby="aroma-vela-formato-2-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -189,7 +277,7 @@
               <h3 class="product-card__title">Vela de soja [Formato 3]</h3>
               <p class="product-card__text">Hecha a mano. Cuando se termina, Vir la rellena con tu aroma.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-vela-formato-3">Aroma</label>
+                <label class="field-label" for="aroma-vela-formato-3">Elegí el aroma</label>
                 <select class="select" id="aroma-vela-formato-3" name="aroma" required aria-describedby="aroma-vela-formato-3-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -212,7 +300,7 @@
               <h3 class="product-card__title">Home spray</h3>
               <p class="product-card__text">Tu aroma en cada ambiente. El envase se rellena.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-home-spray">Aroma</label>
+                <label class="field-label" for="aroma-home-spray">Elegí el aroma</label>
                 <select class="select" id="aroma-home-spray" name="aroma" required aria-describedby="aroma-home-spray-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -236,7 +324,7 @@
               <!-- TODO: descripción del difusor -->
               <p class="product-card__text">Aroma constante para un ambiente de tu casa.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-difusor">Aroma</label>
+                <label class="field-label" for="aroma-difusor">Elegí el aroma</label>
                 <select class="select" id="aroma-difusor" name="aroma" required aria-describedby="aroma-difusor-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -260,7 +348,7 @@
               <!-- TODO: descripción del aromatizante de auto -->
               <p class="product-card__text">Tu aroma también en el auto.</p>
               <form class="product-card__form" novalidate>
-                <label class="field-label" for="aroma-aromatizante-auto">Aroma</label>
+                <label class="field-label" for="aroma-aromatizante-auto">Elegí el aroma</label>
                 <select class="select" id="aroma-aromatizante-auto" name="aroma" required aria-describedby="aroma-aromatizante-auto-error">
                   <option value="">Elegí un aroma</option>
                   <option>[Blend 1]</option>
@@ -385,7 +473,12 @@
           <span class="gold-line" aria-hidden="true"></span>
         </header>
 
+        <!-- Mantener sincronizado con el JSON-LD FAQPage del <head> -->
         <div class="faq">
+          <details class="faq__item">
+            <summary>¿Cómo hago una consulta?</summary>
+            <p>Elegí el aroma en cada producto y tocá «Agregar a la consulta». Después tocá «Tu consulta» y «Enviar consulta por WhatsApp». Se abre WhatsApp con el mensaje listo: solo tenés que tocar Enviar.</p>
+          </details>
           <details class="faq__item">
             <summary>¿Hacen envíos?</summary>
             <p>No. Los productos son frágiles, por eso se retiran en Olivos. El día y el horario se coordinan por WhatsApp.</p>
@@ -405,6 +498,10 @@
           <details class="faq__item">
             <summary>¿Cómo pido el refill?</summary>
             <p>Pedí el refill de tu blend por mensaje. Vir te dice cuándo llevar tu envase.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Y si no uso WhatsApp?</summary>
+            <p>Escribile a Vir por Instagram, a <a href="https://www.instagram.com/virbenavides_/" target="_blank" rel="noopener">@virbenavides_</a>.</p>
           </details>
           <!-- TODO: "¿Cuánto tarda?" cuando estén definidos los tiempos de preparación -->
         </div>
@@ -437,11 +534,11 @@
   <dialog class="cart-panel" id="consulta" aria-labelledby="consulta-titulo">
     <div class="cart-panel__header">
       <h2 class="cart-panel__title" id="consulta-titulo">Tu consulta</h2>
-      <button class="icon-button" type="button" data-cart-close>
-        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <button class="close-button" type="button" data-cart-close>
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <span class="visually-hidden">Cerrar</span>
+        Cerrar
       </button>
     </div>
 
@@ -455,14 +552,25 @@
 
       <div class="cart-panel__note-field" data-cart-filled>
         <label class="field-label" for="aclaraciones">Aclaraciones (opcional)</label>
-        <textarea class="textarea" id="aclaraciones" rows="3" maxlength="500"
-                  placeholder="Por ejemplo: es para regalo, retiro el sábado."></textarea>
+        <p class="field-hint" id="aclaraciones-ayuda">Por ejemplo: es para regalo, o qué día te queda cómodo retirar.</p>
+        <textarea class="textarea" id="aclaraciones" rows="3" maxlength="500" aria-describedby="aclaraciones-ayuda"></textarea>
       </div>
+
+      <p class="cart-panel__hint" data-cart-filled>Al tocar «Enviar consulta por WhatsApp» se abre WhatsApp con tu mensaje listo. <strong>Ahí tocá Enviar</strong> y Vir te responde con los precios.</p>
+
+      <!-- Vista previa: la visitante ve exactamente qué le va a llegar a Vir -->
+      <details class="message-preview" data-cart-filled>
+        <summary>Ver el mensaje que se va a enviar</summary>
+        <p class="message-preview__text" data-cart-preview></p>
+      </details>
     </div>
 
     <div class="cart-panel__footer" data-cart-filled>
-      <p class="cart-panel__hint">Vir te responde con los precios y coordina el retiro en Olivos.</p>
       <a class="btn btn--primary btn--block" data-cart-send href="#" target="_blank" rel="noopener">Enviar consulta por WhatsApp</a>
+      <!-- Se muestra después de tocar "Enviar consulta" -->
+      <div class="cart-sent" data-cart-sent hidden>
+        <p><strong>¿Se abrió WhatsApp?</strong> Tocá Enviar ahí para que le llegue a Vir. Si no se abrió, tocá de nuevo el botón.</p>
+      </div>
       <div class="cart-clear" data-cart-clear-area>
         <button class="btn-link" type="button" data-cart-clear>Vaciar consulta</button>
         <p class="cart-clear__confirm" data-cart-clear-confirm hidden>

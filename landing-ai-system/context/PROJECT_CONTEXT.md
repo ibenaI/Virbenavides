@@ -22,6 +22,7 @@ Que la visitante arme su consulta eligiendo productos y aromas y la envíe por W
 
 ## Público objetivo
 - Demografía: mujer joven o adulta, profesional, prolija y detallista, de zona norte de GBA (Olivos y alrededores, por el retiro presencial). Secundario: empresas (regalos para empleados) e inmobiliarias (regalo de bienvenida al nuevo hogar).
+- **Actualización 2026-12-10 (dato del cliente):** la mayoría de quienes van a entrar al sitio son personas mayores. La experiencia debe ser lo más clara, guiada y didáctica posible: texto grande, botones con texto (no solo íconos), cada paso explicado y feedback visible después de cada acción. Ver docs/DECISIONS.md (2026-12-10).
 - Contexto de uso: mayormente celular, llegando desde Instagram (enlace de la bio, stories y posteos), en momentos de pausa. Muchas visitas se abren dentro del navegador interno de Instagram.
 - Nivel de conocimiento del producto: tibio. Conoce la marca por Instagram o por recomendación; puede no conocer el refill ni la opción de traer su propio recipiente.
 - Estado emocional al llegar: tibio a caliente. Viene inspirada por una foto o una fecha especial (regalo) y busca confirmar aromas, formatos y cómo pedir.

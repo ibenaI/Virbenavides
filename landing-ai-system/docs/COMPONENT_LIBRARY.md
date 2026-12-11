@@ -10,7 +10,8 @@ Estado: implementados y probados (etapas 1–3).
 `<span class="brand-mark" aria-hidden="true">`: la V por máscara CSS. Color por `--color-mark` del contexto (malva logo por defecto, crema en el pie). Siempre decorativa: va junto a texto con el nombre o el titular.
 
 ## Header (`.site-header`)
-- Marca (`.brand`): V (`.brand-mark`) + "Vir Benavides" en texto; enlaza a `#inicio`.
+- Marca (`.brand`): solo la V (`.brand-mark`, 28 px de ancho) en un área de 48 × 48 px; el nombre va en `.visually-hidden` ("Vir Benavides, ir al inicio"); enlaza a `#inicio`.
+- Botón del carrito: el texto `.cart-button__label` lleva un ajuste óptico de -0.1em (ver DECISIONS.md 2026-12-11).
 - Navegación (`.site-nav`): botón "Menú" con `aria-expanded` en celular; lista visible en compu.
 - Contiene el botón del carrito (ver abajo).
 - Sin `transform`, `filter` ni `backdrop-filter`: crearían un bloque contenedor y romperían el `position: fixed` del botón del carrito en celular.
@@ -61,12 +62,12 @@ Lista `<ul role="list">` de tarjetas. 1 / 2 / 3 columnas (ver DESIGN_SYSTEM.md �
 - Los pasos nombran los botones tal cual aparecen en pantalla («Agregar a la consulta», «Tu consulta», «Enviar consulta por WhatsApp»). Si cambia un texto de botón, actualizar acá.
 - Sin JS se oculta (nombra botones que no se ven) y queda el aviso `<noscript>`.
 
-## Aviso "Agregado" (`.toast`, `[data-toast]`)
-- Aparece al agregar un producto: título, producto – aroma, total y dos acciones: «Ver mi consulta» (abre el panel) y «Seguir eligiendo» (cierra y devuelve el foco al botón de agregar).
-- Dura `TOAST_MS` (8 s, en cart-ui.js). Se pausa con puntero o foco; Escape lo cierra.
-- No es región aria-live: el anuncio ya sale por `[data-cart-status]`.
-- Celular: fijo arriba del botón flotante, sin taparlo. Compu: debajo del encabezado, a la derecha.
-- Se oculta al abrir el panel.
+## Etiqueta "Agregado" (`.added-tip`, `[data-added-tip]`)
+- Píldora cacao con tilde oro, pegada al botón del carrito con una flecha que lo señala. Solo confirma y muestra dónde quedó lo agregado; no tiene botones.
+- Primera vez por navegador (`vb-etiqueta-vista` en localStorage): «Agregado. Lo encontrás acá, en «Tu consulta».», con modificador `--first` (puede ocupar dos líneas). Después: «Agregado a tu consulta» o «Ya tenés el máximo (99)».
+- Se va sola a los 4 s (6 s la primera vez), con un scroll real (> 40 px), al tocar en cualquier lado (fase de captura, sin bloquear ese toque) o con Escape. Se oculta al abrir el panel.
+- `pointer-events: none` y `aria-hidden="true"`: no tapa toques y el anuncio sale por `[data-cart-status]`.
+- Celular: fija arriba del botón flotante, flecha hacia abajo. Compu (≥ 64rem): debajo del botón del encabezado, flecha hacia arriba.
 
 ## Section header (`.section-header`)
 Etiqueta + h2 + `.gold-line` (+ texto opcional). Centrado por defecto; `--start` lo alinea a la izquierda en bloques de dos columnas.

@@ -128,7 +128,7 @@
     <div class="site-header__inner container">
       <a class="brand" href="#inicio">
         <span class="brand-mark brand__mark" aria-hidden="true"></span>
-        <span class="brand__name">Vir Benavides</span> 
+        <span class="visually-hidden">Vir Benavides, ir al inicio</span>
       </a>
 
       <nav class="site-nav" aria-label="Principal">
@@ -152,28 +152,21 @@
         <span class="cart-button__count" data-cart-count>0</span>
         <span class="visually-hidden" data-cart-count-word>productos</span>
       </button>
+
+      <!-- Etiqueta "Agregado": aparece pegada al botón del carrito para mostrar dónde quedó
+           lo agregado. Solo visual: el lector de pantalla ya lo escucha por data-cart-status. -->
+      <p class="added-tip" data-added-tip aria-hidden="true" hidden>
+        <svg class="added-tip__icon" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+          <path d="m6 12.5 4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-added-tip-text>Agregado a tu consulta</span>
+      </p>
     </div>
   </header>
 
   <!-- Anuncios para lectores de pantalla (fuera del panel) -->
   <p class="visually-hidden" aria-live="polite" data-cart-status></p>
 
-  <!-- Aviso visible al agregar un producto. El lector de pantalla ya lo escucha por
-       data-cart-status, por eso este bloque no es una región aria-live. -->
-  <div class="toast" data-toast hidden>
-    <svg class="toast__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="11" fill="currentColor"/>
-      <path class="toast__check" d="m7 12.5 3.2 3.2L17 9" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="toast__body">
-      <p class="toast__title" data-toast-title>Agregado a tu consulta</p>
-      <p class="toast__text" data-toast-text></p>
-    </div>
-    <div class="toast__actions">
-      <button class="btn btn--primary toast__open" type="button" aria-haspopup="dialog" aria-controls="consulta" data-toast-open>Ver mi consulta</button>
-      <button class="btn-link" type="button" data-toast-close>Seguir eligiendo</button>
-    </div>
-  </div>
 
   <main id="contenido">
 
@@ -181,8 +174,8 @@
     <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
       <picture class="hero__media">
         <!-- TODO: foto real del producto, con <source type="image/avif"> y <source type="image/webp"> con srcset (celular y compu) -->
-        <img src="assets/img/placeholder.svg" width="600" height="800"
-             alt="Vela de soja encendida sobre mármol claro con luz natural de mañana (foto pendiente)"
+        <!-- Fondo provisorio decorativo (V del logo): alt vacío. Con la foto real, describirla en el alt. -->
+        <img src="assets/img/hero-placeholder.svg" width="600" height="800" alt=""
              fetchpriority="high" decoding="async">
       </picture>
       <div class="hero__content container">
@@ -210,7 +203,7 @@
             <li><p>Tocá <strong>«Tu consulta»</strong> para revisarla y después «Enviar consulta por WhatsApp».</p></li>
             <li><p>Se abre WhatsApp con tu mensaje listo: <strong>tocá Enviar.</strong> Vir te responde con los precios y coordina el retiro en Olivos.</p></li>
           </ol>
-          <p class="how-to__tip">¿No sabés qué aroma elegir? Mirá las notas de cada blend en <a href="#fragancias">Fragancias</a> o elegí «Que Vir lo elija».</p>
+          <p class="how-to__tip">¿No sabés qué aroma elegir? Mirá las notas de cada blend en <a href="#fragancias">Fragancias</a> o seleccioná «Que Vir lo elija».</p>
         </section>
 
         <noscript>
@@ -379,7 +372,7 @@
             <h2 id="refill-titulo">Tu envase vuelve.</h2>
             <span class="gold-line" aria-hidden="true"></span>
           </header>
-          <p>Cuando se termina tu vela, Vir Benavides la rellena con tu aroma favorito. Los home sprays también se rellenan.</p>
+          <p>Cuando se termina tu vela, Vir la rellena con tu aroma favorito. Los home sprays también se rellenan.</p>
 
           <h3>Tu propio recipiente</h3>
           <p>Vidrio, cerámica o metal, de cualquier tamaño. Vir lo convierte en una vela de soja con el aroma que elijas.</p>

@@ -40,7 +40,7 @@ Leyenda: [x] cumple · [ ] pendiente · ⏳ depende de dominio o contenido real 
 
 ## Accesibilidad (WCAG AA)
 - [x] Contraste 4.5:1 texto normal / 3:1 texto grande (solo combinaciones aprobadas; degradado del inicio cubre todo el texto)
-- [x] Navegación completa por teclado (panel modal, Escape, foco devuelto, aviso con foco y Escape)
+- [x] Navegación completa por teclado (panel modal, Escape, foco devuelto, etiqueta "Agregado" se cierra con Escape)
 - [x] Focus visible
 - [x] Labels correctos en formularios (sin placeholder como label)
 - [x] ARIA solo donde es necesario

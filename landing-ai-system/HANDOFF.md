@@ -57,7 +57,7 @@ Generar consultas de compra por WhatsApp ya ordenadas (productos, aromas y canti
 - [x] SEO Metadata (title, description, Open Graph parcial)
 - [x] Schema Markup (Store + FAQPage)
 - [ ] Sitemap (requiere dominio)
-- [x] Guía de pasos, aviso al agregar, vista previa del mensaje y recordatorio de WhatsApp (público mayor)
+- [x] Guía de pasos, etiqueta al agregar, vista previa del mensaje y recordatorio de WhatsApp (público mayor)
 - [x] Página 404, apple-touch-icon, vercel.json
 - [x] Robots
 
@@ -207,7 +207,7 @@ Antes de realizar cambios:
 ## Resumen Final
 
 - Estado del proyecto: publicado en Vercel, optimizado y auditado, con contenido provisorio.
-- Qué funciona: todas las secciones, carrito con persistencia y envío por WhatsApp, guía paso a paso, aviso al agregar, vista previa del mensaje, CTA directos, menú, 404, accesibilidad de teclado y lector de pantalla.
+- Qué funciona: todas las secciones, carrito con persistencia y envío por WhatsApp, guía paso a paso, etiqueta al agregar, vista previa del mensaje, CTA directos, menú, 404, accesibilidad de teclado y lector de pantalla.
 - Qué falta: catálogo, blends y fotos reales; dominio y deploy; analítica.
 - Riesgos: sin fotos reales el inicio pierde fuerza; el carrito se pierde si la visitante cambia de navegador.
 - Próximas acciones recomendadas: cargar catálogo y fotos, publicar, conectar analítica.

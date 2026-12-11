@@ -270,3 +270,46 @@ Lighthouse celular (servidor local): Rendimiento 99, Accesibilidad 100, Buenas p
 
 Affected files:
 site/index.html, site/404.html, site/vercel.json, site/apple-touch-icon.png, site/css/tokens.css
+
+## 2026-12-11
+
+Decision:
+Ajustes pedidos por el cliente:
+- Encabezado: solo la V del logo, sin el nombre visible (el enlace conserva "Vir Benavides, ir al inicio" para lectores de pantalla; área táctil 48 × 48 px).
+- Inicio: fondo provisorio propio (assets/img/hero-placeholder.svg), V sobre rosa sin el texto "Foto pendiente"; alt vacío por ser decorativo. Las fotos de producto mantienen el placeholder con texto.
+- Copy de Refill: "Vir la rellena" en lugar de "Vir Benavides la rellena". Excepción a la regla de BRAND_CONTEXT.md (la marca habla de sí misma en tercera persona como "Vir Benavides") porque en el servicio de refill el cliente prefiere la cercanía de "Vir". El resto del sitio no cambia.
+- Guía de pasos: "o seleccioná «Que Vir lo elija»" (voseo, como el resto del sitio).
+- Botón del carrito: ajuste óptico de -0.1em al texto "Tu consulta". La caja estaba centrada, pero las minúsculas ocupan la mitad baja de la línea y el texto se percibía bajo (2 px). Medido: centro de minúsculas 36.1 px vs. centro del botón 36 px.
+- Compu: 48 px entre el título "Cómo hacer tu consulta" y los pasos (antes 24).
+
+Reason:
+Pedido del cliente (2026-12-11).
+
+Alternatives considered:
+Para el botón, agregar padding abajo — movía también el ícono y el número, que sí estaban centrados.
+
+Impact:
+UI y marca. Accesibilidad sin cambios (nombre accesible del logo, alt vacío en imagen decorativa).
+
+Affected files:
+site/index.html, site/css/styles.css, site/assets/img/hero-placeholder.svg
+
+## 2026-12-11
+
+Decision:
+El aviso grande "Agregado a tu consulta" (con «Ver mi consulta» y «Seguir eligiendo», 8 s) se reemplaza por una etiqueta chica pegada al botón del carrito, con flecha que lo señala:
+- Primera vez por navegador, texto explicativo: «Agregado. Lo encontrás acá, en «Tu consulta».» (6 s). Después: «Agregado a tu consulta» (4 s).
+- Se cierra sola, con un scroll real (> 40 px), al tocar en cualquier lado (sin bloquear ese toque) o con Escape. No tiene botones ni recibe toques.
+- Se eliminan los tokens --toast-duration y --z-toast; nuevo --z-tip.
+
+Reason:
+Pedido del cliente: en celular el aviso tapaba media pantalla y obligaba a cerrarlo para seguir eligiendo. La etiqueta confirma sin interrumpir y, apuntando al botón, enseña dónde queda lo agregado, que es lo que necesita el público mayor. La versión larga solo la primera vez evita repetir una explicación ya aprendida.
+
+Alternatives considered:
+Mantener el aviso con menos duración (seguía tapando). Solo el rebote del contador (poco visible para el público mayor). Etiqueta fija sin texto explicativo (no enseña dónde mirar).
+
+Impact:
+UX y accesibilidad: el anuncio para lectores de pantalla sigue saliendo por la región aria-live de la página; la etiqueta es aria-hidden. Se pierde el atajo «Ver mi consulta» del aviso; el botón del carrito, señalado por la flecha, cumple esa función.
+
+Affected files:
+site/index.html, site/js/cart-ui.js, site/css/styles.css, site/css/tokens.css, landing-ai-system/docs/COMPONENT_LIBRARY.md, landing-ai-system/docs/DESIGN_SYSTEM.md

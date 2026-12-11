@@ -19,7 +19,11 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const ADDED_FEEDBACK_MS = 2000;
-const TOAST_MS = 8000; // tiempo de lectura holgado; se pausa mientras el aviso tiene foco o puntero
+// Etiqueta "Agregado": la primera vez explica dónde quedó lo agregado (texto más largo, más tiempo)
+const TIP_MS = 4000;
+const TIP_FIRST_MS = 6000;
+const TIP_SCROLL_CLOSE_PX = 40; // menos que esto es el temblor del dedo al soltar, no un scroll real
+const TIP_SEEN_KEY = 'vb-etiqueta-vista';
 
 /* --------------------------------------------------------------------------
    Catálogo: productos y aromas válidos, leídos de las tarjetas
@@ -61,7 +65,7 @@ const countWords = $$('[data-cart-count-word]');
 const cartButtons = $$('[data-cart-open]');
 const pageStatus = $('[data-cart-status]');
 const panelStatus = $('[data-cart-status-panel]', dialog);
-const toast = $('[data-toast]');
+const addedTip = $('[data-added-tip]');
 
 const plural = (n) => (n === 1 ? 'producto' : 'productos');
 
@@ -178,43 +182,62 @@ cart.subscribe(render);
 render('init');
 
 /* --------------------------------------------------------------------------
-   Aviso "Agregado a tu consulta"
-   Visible y con acción directa: el contador solo no alcanza para que todas
-   las personas noten que el producto se agregó.
+   Etiqueta "Agregado a tu consulta"
+   Chica y pegada al botón del carrito: confirma y muestra dónde quedó lo
+   agregado, sin tapar la pantalla ni pedir ninguna acción. Se va sola, con
+   un scroll real o al tocar en cualquier lado.
    -------------------------------------------------------------------------- */
-let toastTimer;
-let toastReturnFocus = null;
+const tipText = $('[data-added-tip-text]', addedTip);
+let tipTimer;
+let tipScrollStart = 0;
 
-function startToastTimer() {
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => hideToast(false), TOAST_MS);
+/** La explicación larga se muestra una sola vez por navegador (preferencia, no dato crítico). */
+let tipSeen = false;
+try { tipSeen = window.localStorage.getItem(TIP_SEEN_KEY) === '1'; } catch { /* sin almacenamiento: se muestra la larga en cada visita */ }
+
+function markTipSeen() {
+  tipSeen = true;
+  try { window.localStorage.setItem(TIP_SEEN_KEY, '1'); } catch { /* seguimos en memoria */ }
 }
 
-function showToast({ title, text, returnFocus }) {
-  $('[data-toast-title]', toast).textContent = title;
-  $('[data-toast-text]', toast).textContent = text;
-  toastReturnFocus = returnFocus;
+function onTipScroll() {
+  if (Math.abs(window.scrollY - tipScrollStart) > TIP_SCROLL_CLOSE_PX) hideTip();
+}
+
+function onTipKey(event) {
+  if (event.key === 'Escape') hideTip();
+}
+
+function hideTip() {
+  clearTimeout(tipTimer);
+  addedTip.hidden = true;
+  window.removeEventListener('scroll', onTipScroll);
+  document.removeEventListener('pointerdown', hideTip, true);
+  document.removeEventListener('keydown', onTipKey);
+}
+
+function showTip(text) {
+  const first = !tipSeen;
+  tipText.textContent = first ? 'Agregado. Lo encontrás acá, en «Tu consulta».' : text;
+  addedTip.classList.toggle('added-tip--first', first);
+  if (first) markTipSeen();
+
   // Reinicia la animación de entrada si ya estaba visible
-  toast.hidden = true;
-  void toast.offsetWidth;
-  toast.hidden = false;
-  startToastTimer();
-}
+  hideTip();
+  void addedTip.offsetWidth;
+  addedTip.hidden = false;
 
-function hideToast(restoreFocus) {
-  clearTimeout(toastTimer);
-  const hadFocus = toast.contains(document.activeElement);
-  toast.hidden = true;
-  if (restoreFocus || hadFocus) toastReturnFocus?.focus();
+  tipScrollStart = window.scrollY;
+  tipTimer = setTimeout(hideTip, first ? TIP_FIRST_MS : TIP_MS);
+  // Se escucha después de este toque (el que agregó el producto) para no cerrarla al instante.
+  requestAnimationFrame(() => {
+    if (addedTip.hidden) return; // ya se cerró antes de este cuadro
+    window.addEventListener('scroll', onTipScroll, { passive: true });
+    // Fase de captura y sin preventDefault: el toque cierra la etiqueta y además hace lo suyo.
+    document.addEventListener('pointerdown', hideTip, true);
+    document.addEventListener('keydown', onTipKey);
+  });
 }
-
-// Mientras se lee o se toca, el aviso no se va.
-toast.addEventListener('pointerenter', () => clearTimeout(toastTimer));
-toast.addEventListener('pointerleave', () => { if (!toast.contains(document.activeElement)) startToastTimer(); });
-toast.addEventListener('focusin', () => clearTimeout(toastTimer));
-toast.addEventListener('focusout', (event) => { if (!toast.contains(event.relatedTarget)) startToastTimer(); });
-toast.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideToast(true); });
-$('[data-toast-close]', toast).addEventListener('click', () => hideToast(true));
 
 /* --------------------------------------------------------------------------
    Tarjetas de producto: "Agregar a la consulta"
@@ -253,17 +276,10 @@ for (const card of $$('[data-id]')) {
     bumpCounter();
 
     const total = cart.count();
-    const summary = `Tu consulta tiene ${total} ${plural(total)}.`;
     announce(result.capped
       ? `Llegaste al máximo de ${cart.maxQty} unidades de ${name}, ${aroma}.`
-      : `Agregaste ${name}, ${aroma}. ${summary}`);
-    showToast({
-      title: result.capped ? 'Ya tenés el máximo' : 'Agregado a tu consulta',
-      text: result.capped
-        ? `Podés pedir hasta ${cart.maxQty} unidades de ${name} – ${aroma}.`
-        : `${name} – ${aroma}. ${summary}`,
-      returnFocus: submit,
-    });
+      : `Agregaste ${name}, ${aroma}. Tu consulta tiene ${total} ${plural(total)}.`);
+    showTip(result.capped ? `Ya tenés el máximo (${cart.maxQty})` : 'Agregado a tu consulta');
 
     submit.textContent = 'Agregado';
     submit.classList.add('is-added');
@@ -282,7 +298,7 @@ let opener = null;
 
 function openPanel(trigger) {
   opener = trigger;
-  hideToast(false);
+  hideTip();
   hideClearConfirm(false);
   dialog.showModal();
   document.documentElement.classList.add('is-locked');
@@ -294,10 +310,6 @@ dialog.addEventListener('close', () => {
 });
 
 cartButtons.forEach((button) => button.addEventListener('click', () => openPanel(button)));
-
-// "Ver mi consulta" del aviso: al cerrar el panel, el foco vuelve al botón del
-// carrito (el aviso ya no está visible).
-$('[data-toast-open]', toast).addEventListener('click', () => openPanel(cartButtons[0]));
 
 // Cerrar: botón ✕ y "Ver productos" del estado vacío (el enlace sigue su ancla).
 $$('[data-cart-close]', dialog).forEach((el) => el.addEventListener('click', () => {

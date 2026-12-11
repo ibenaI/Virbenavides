@@ -120,14 +120,13 @@ Solo en elementos que flotan sobre el contenido.
 --duration-fast: 150ms;
 --duration-base: 250ms;
 --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
---toast-duration: 8s;    /* aviso "Agregado"; se pausa con foco o puntero */
 ```
 
 Microinteracciones (todas animan solo `transform` y `opacity`):
 | Trigger | Elemento | Duración | Función |
 |---|---|---|---|
 | Agregar producto | Botón → "Agregado" con tilde | 2 s | Confirma la acción en el lugar donde se tocó |
-| Agregar producto | Aviso "Agregado a tu consulta" entra desde abajo (celular) o arriba (compu) | 250 ms + 8 s visible | Confirma y ofrece el siguiente paso |
+| Agregar producto | Etiqueta "Agregado" junto al botón del carrito, con flecha | 250 ms + 4 s visible (6 s la primera vez) | Confirma y enseña dónde quedó lo agregado |
 | Agregar producto | Contador del carrito se agranda y vuelve | 250 ms | Señala dónde quedó lo agregado |
 | Abrir panel (compu) | Panel entra desde la derecha | 250 ms | Orienta: el panel sale del botón del carrito |
 Con `prefers-reduced-motion: reduce` se anulan transiciones y el scroll suave.

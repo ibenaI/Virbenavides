@@ -118,13 +118,12 @@
   /* --- Movimiento ----------------------------------------------------- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --toast-duration: 8s; /* tiempo de lectura holgado para el aviso de "agregado" */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* --- Capas ---------------------------------------------------------- */
   --z-header: 10;
   --z-float: 20;
-  --z-toast: 30;
+  --z-tip: 30;
 }
 
 /* Breakpoints (las media queries no aceptan variables; documentados acá):
